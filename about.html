@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./resources/css/index.css">
+    <title>About — Once Upon A Chapter</title>
+</head>
+<body>
+    <header>
+        <h1>Once Upon A Chapter</h1>
+        <nav class="navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="https://www.facebook.com/kaleigh.horton.2025" target="_blank">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="about-page">
+        <h2>About Once Upon A Chapter</h2>
+        <p>
+            Once Upon A Chapter is a friendly monthly book club for readers who enjoy sharing ideas and discovering new authors. We meet the first Saturday of each month to discuss that month's selection — sometimes fiction, sometimes nonfiction — followed by informal recommendations.
+        </p>
+        <h3>What to expect</h3>
+        <ul>
+            <li>A welcoming atmosphere for readers of all levels</li>
+            <li>Short, guided discussions (45–60 minutes)</li>
+            <li>Time for recommendations and socializing afterward</li>
+        </ul>
+        <h3>Join us</h3>
+        <p>
+            New members are welcome. Please use the <strong>Sign up / RSVP</strong> form below to join, suggest a title, or ask about upcoming meetings.
+        </p>
+
+        <h3>Sign up / RSVP</h3>
+        <form id="rsvp-form" class="signup-form" onsubmit="sendRSVP(event)">
+            <label for="rsvp-name">Name</label>
+            <input type="text" name="name" id="rsvp-name" placeholder="Your name" required>
+
+            <label for="rsvp-email">Email</label>
+            <input type="email" name="email" id="rsvp-email" placeholder="you@example.com" required>
+
+            <label for="rsvp-message">Message</label>
+            <textarea name="message" id="rsvp-message" placeholder="Contact information" rows="3" required></textarea>
+
+            <!-- honeypot to trap bots -->
+            <label class="hp" for="rsvp-website">Website</label>
+            <input class="hp" id="rsvp-website" name="website" autocomplete="off" tabindex="-1">
+
+            <div style="margin-top:.5rem;">
+                <button type="submit">Send RSVP</button>
+            </div>
+
+            <div id="rsvp-status" class="rsvp-status" aria-live="polite"></div>
+        </form>
+
+        <script>
+        (function(){
+            function isEmailValid(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            function setStatus(msg) {
+                var s = document.getElementById('rsvp-status');
+                if (s) s.textContent = msg;
+            }
+
+            function copyToClipboard(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+                return new Promise(function(resolve, reject){
+                    try {
+                        var ta = document.createElement('textarea');
+                        ta.value = text;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                        resolve();
+                    } catch (err) { reject(err); }
+                });
+            }
+
+            window.sendRSVP = function(e) {
+                e.preventDefault();
+                var form = document.getElementById('rsvp-form');
+                var btn = form.querySelector('button[type="submit"]');
+                if (btn) btn.disabled = true;
+
+                var name = (document.getElementById('rsvp-name').value || '').trim();
+                var email = (document.getElementById('rsvp-email').value || '').trim();
+                var message = (document.getElementById('rsvp-message').value || '').trim();
+                var honeypot = (document.getElementById('rsvp-website') ? document.getElementById('rsvp-website').value : '');
+
+                if (honeypot) { setStatus('Submitted.'); if (btn) btn.disabled = false; return; } // silent spam drop
+
+                if (!name || !email) {
+                    setStatus('Please fill in both name and email.');
+                    if (btn) btn.disabled = false;
+                    return;
+                }
+                if (!isEmailValid(email)) {
+                    setStatus('Please enter a valid email address.');
+                    if (btn) btn.disabled = false;
+                    return;
+                }
+
+                var subject = encodeURIComponent('Book Club RSVP from ' + name);
+                var bodyPlain = 'Name: ' + name + '\n' + 'Email: ' + email + '\n\n' + 'Message: ' + message;
+                var body = encodeURIComponent(bodyPlain);
+                var mailto = 'mailto:books@onceuponachapter.example?subject=' + subject + '&body=' + body;
+
+                setStatus('Opening your mail client — if nothing happens, the message will be copied to your clipboard for manual sending.');
+
+                // save for convenience
+                try { localStorage.setItem('rsvp-last', JSON.stringify({name: name, email: email})); } catch (_) {}
+
+                // attempt to open mail client
+                window.location.href = mailto;
+
+                // fallback: after short delay, copy content to clipboard and notify
+                setTimeout(function(){
+                    copyToClipboard('To: books@onceuponachapter.example\nSubject: ' + decodeURIComponent(subject) + '\n\n' + bodyPlain)
+                    .then(function(){ setStatus('Mail content copied to clipboard. Paste into your email client and send.'); })
+                    .catch(function(){ setStatus('Unable to open mail client. Please email books@onceuponachapter.example with your RSVP.'); });
+                    if (btn) btn.disabled = false;
+                }, 900);
+            };
+
+            // prefill from localStorage if available
+            document.addEventListener('DOMContentLoaded', function(){
+                try {
+                    var last = JSON.parse(localStorage.getItem('rsvp-last') || 'null');
+                    if (last) {
+                        if (last.name) document.getElementById('rsvp-name').value = last.name;
+                        if (last.email) document.getElementById('rsvp-email').value = last.email;
+                    }
+                } catch (_) {}
+            });
+        })();
+        </script>
+    </main>
+
+</body>
+</html>

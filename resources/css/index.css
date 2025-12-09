@@ -1,0 +1,228 @@
+:root{
+    --page-bg: #4b4f50;      /* much darker page background (updated) */
+    --card-bg: #ffffff;      /* card / block background (kept light) */
+    --muted-card-bg: #f5f3ef; /* slightly warm card tint for admin */
+    --header-bg: #8a7865;    /* header background - made slightly lighter for visibility */
+    --nav-bg: #6f6f6f;       /* nav background */
+    --accent: #2a6fb3;       /* primary accent */
+}
+
+/* Site header */
+header {
+    /* keep the header color more visible, then blend into the page */
+    background: linear-gradient(180deg, var(--header-bg) 0%, var(--header-bg) 40%, var(--page-bg) 100%);
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+h1 {
+    text-align: center;
+    color: #ffffff; /* white for better contrast on the darker header */
+    margin: 0;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 2rem;
+}
+/* Navigation */
+.navigation {
+    width: 215px;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+.navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--nav-bg);
+    text-align: center;
+}
+.navigation ul li {
+    display: inline-block;
+    text-align: center;
+}
+.navigation ul li a {
+    display: inline-block;
+    padding: 6px 10px;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* active nav link */
+.navigation ul li a.active,
+.navigation ul li a[aria-current="page"] {
+    background: rgba(255,255,255,0.06);
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+
+/* Base typography */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #222;
+    line-height: 1.6;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+    background: var(--page-bg);
+}
+
+/* Headings (h2/h3) */
+h2, h3 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #1d1d1d;
+    margin: 0 0 0.5rem 0;
+}
+
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+
+/* Enhanced Bookclub block */
+.admin-intro {
+    max-width: 720px;
+    margin: 1.25rem auto 2rem auto; /* increased bottom margin for larger gap */
+    padding: 0;
+}
+.admin-card {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: linear-gradient(180deg, var(--muted-card-bg) 0%, #efebe6 100%);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    border-left: 4px solid #6b4f3a;
+}
+.admin-avatar {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background: #7a5f3f;
+    color: #fff;
+    border-radius: 8px;
+}
+.admin-details h2 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.125rem;
+}
+.admin-details p {
+    margin: 0;
+    color: #333;
+    font-size: 0.97rem;
+}
+
+.admin-details a { color: #2a6fb3; text-decoration: none; }
+.admin-details a:hover { text-decoration: underline; }
+
+.bookclub {
+    max-width: 720px;
+    margin: 1.25rem auto;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(180deg, var(--card-bg) 0%, #fbfbfb 100%);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1rem;
+    align-items: start;
+    border-left: 4px solid var(--accent);
+}
+
+.bookclub::before {
+    /* decorative book icon block */
+    content: "📚";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    width: 56px;
+    height: 56px;
+    background: #2a6fb3;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.bookclub p {
+    margin: 0;
+    font-size: 1.03rem;
+    color: #2b2b2b;
+}
+
+.bookclub a {
+    color: #2a6fb3;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(42,111,179,0.15);
+}
+.bookclub a:hover { text-decoration: underline; }
+
+/* Responsive: stack icon above content on narrow screens */
+@media (max-width: 520px) {
+    .navigation { width: auto; }
+    .bookclub { grid-template-columns: 1fr; text-align: left; }
+    .bookclub::before { margin: 0 auto 0.5rem auto; }
+}
+
+/* About page readability */
+.about-page {
+    max-width: 760px;
+    margin: 2rem auto;
+    padding: 1.5rem 1.75rem;
+    background: linear-gradient(180deg, var(--card-bg) 0%, #fbfbfb 100%);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    color: #222;
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+.about-page h2 {
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem 0;
+    color: #1d1d1d;
+}
+.about-page h3 {
+    font-size: 1.15rem;
+    margin: 1rem 0 0.5rem 0;
+    color: #333;
+}
+.about-page p { margin: 0 0 1rem 0; }
+.about-page ul { margin: 0 0 1rem 1.25rem; }
+.about-page li { margin: 0.35rem 0; }
+.about-page a { color: var(--accent); text-decoration: underline; }
+
+/* Subtitle under header */
+.subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.85);
+    margin: 0.5rem 0 1rem 0;
+    font-size: 1rem;
+}
+
+/* Featured book card (homepage) */
+.featured-book { max-width: 760px; margin: 1rem auto; padding: 0 1rem; }
+.book-card { display:flex; gap:1rem; align-items:flex-start; background:linear-gradient(180deg,var(--card-bg) 0%, #fbfbfb 100%); padding:1rem; border-radius:10px; box-shadow:0 6px 14px rgba(0,0,0,0.06); }
+.book-cover { width:84px; height:110px; display:flex; align-items:center; justify-content:center; font-size:2rem; border-radius:6px; background:#f2f6fb; }
+.book-info h3 { margin:0 0 0.25rem 0; }
+.book-author { margin:0 0 0.5rem 0; color:#666; font-size:0.95rem; }
+.book-desc { margin:0; color:#333; }
+
+/* Books grid */
+.books-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+.book-meta h3 { margin:0 0 0.25rem 0; }
+
+/* Signup form */
+.signup-form { display:block; max-width:560px; margin-top:0.5rem; }
+.signup-form label { display:block; margin:0.45rem 0; font-size:0.95rem; }
+.signup-form input[type="text"], .signup-form input[type="email"], .signup-form textarea { width:100%; padding:0.5rem; border:1px solid #d7d7d7; border-radius:6px; font-size:0.95rem; }
+.signup-form button { background:var(--accent); color:#fff; border:none; padding:0.5rem 0.9rem; border-radius:6px; cursor:pointer; }
+.signup-form button:hover { opacity:0.95; }
+
+/* honeypot (hidden) and RSVP status */
+.hp { position: absolute !important; left: -9999px !important; top: auto !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+.rsvp-status { margin-top:0.5rem; font-size:0.95rem; color: #eef; }
+.signup-form button:disabled { opacity: 0.6; cursor: default; }
+
